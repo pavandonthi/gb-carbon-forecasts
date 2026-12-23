@@ -9,6 +9,11 @@ Run `python collect.py` with Python 3.11 or newer. It saves the next
 in `captures/`. Carbon intensity is in gCO₂/kWh. The receipt time records
 when the download finished. The source may have published it earlier.
 
+To save two consecutive observations, run
+`python collect.py --output-dir captures/day02 --count 2`. Each request
+has a 30-second socket timeout and prints its saved path. Keep custom
+directories under `captures/` or outside the repository.
+
 Run `python -m unittest` for the offline tests.
 
 The GitHub workflow requests a snapshot every two hours at minute 17 UTC.
