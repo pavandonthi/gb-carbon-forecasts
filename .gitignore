@@ -1,0 +1,9 @@
+/captures/
+__pycache__/
+.env*
+*.pem
+*.key
+.venv/
+
+.vscode/
+*.code-workspace
