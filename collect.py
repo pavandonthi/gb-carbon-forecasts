@@ -1,5 +1,6 @@
 """Save the national GB forecast as observed at the end of the request."""
 
+import argparse
 import json
 from datetime import UTC, datetime
 from pathlib import Path
@@ -29,5 +30,18 @@ def collect(directory=Path("captures"), fetch=urlopen):
     return path
 
 
+def main(argv=None, fetch=urlopen):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-dir", type=Path, default=Path("captures"),
+                        help="Directory for snapshots (default: captures)")
+    parser.add_argument("--count", type=int, default=1,
+                        help="Number of consecutive requests (default: 1)")
+    args = parser.parse_args(argv)
+    if args.count < 1:
+        parser.error("--count must be positive")
+    for _ in range(args.count):
+        print(collect(args.output_dir, fetch))
+
+
 if __name__ == "__main__":
-    print(collect())
+    main()
